@@ -27,7 +27,7 @@ import {
 } from "@/lib/chat-utils";
 import { cn } from "@/lib/utils";
 
-const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL ?? "http://localhost:4000";
+const SOCKET_URL = "https://groupchatapp-production-3cee.up.railway.app";
 const NICKNAME_KEY = "group-chat:nickname";
 const SESSION_KEY = "group-chat:session";
 
