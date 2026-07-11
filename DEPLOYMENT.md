@@ -32,7 +32,7 @@ Vercel은 2026년 7월 현재 WebSocket을 베타 지원하지만, 연결은 Fun
 WEB_ORIGIN=https://배포할-프론트엔드-도메인.vercel.app
 ```
 
-`PORT`는 Railway가 자동으로 주입하므로 직접 등록하지 않습니다. `WEB_ORIGIN`에는 끝의 `/`를 제외한 정확한 origin을 입력합니다. 여러 origin이 필요하면 쉼표로 구분합니다.
+`PORT`는 Railway가 자동으로 주입하므로 직접 등록하지 않습니다. `WEB_ORIGIN`에는 끝의 `/`를 제외한 정확한 origin을 입력합니다. 서버도 실수로 입력한 trailing slash를 제거하지만 대시보드 값 역시 올바르게 유지하는 편이 좋습니다. 여러 origin이 필요하면 쉼표로 구분합니다.
 
 ```text
 WEB_ORIGIN=https://group-chat-app.vercel.app,https://preview-domain.vercel.app
@@ -85,7 +85,7 @@ curl https://실제-Railway-도메인/
 NEXT_PUBLIC_SOCKET_URL=https://실제-Railway-도메인
 ```
 
-`NEXT_PUBLIC_SOCKET_URL`은 브라우저에 공개되는 서버 주소이므로 `https://`를 사용하고 끝의 `/`는 제외합니다. Production과 Preview 환경에 각각 필요한 값을 설정합니다.
+`NEXT_PUBLIC_SOCKET_URL`은 브라우저에 공개되는 서버 주소이므로 Railway의 `*.railway.internal` 주소가 아닌 `https://*.up.railway.app` 공개 주소를 사용하고 끝의 `/`는 제외합니다. Production과 Preview 환경에 각각 필요한 값을 설정합니다.
 
 5. `Deploy`를 누릅니다.
 6. 배포가 완료되면 Vercel production domain을 확인합니다.

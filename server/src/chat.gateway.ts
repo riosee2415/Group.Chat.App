@@ -11,6 +11,7 @@ import {
 } from '@nestjs/websockets';
 import type { Server, Socket } from 'socket.io';
 import { JoinChatDto, SendMessageDto } from './chat.dto';
+import { allowedOrigins } from './origins';
 
 export interface ChatMessage {
   id: string;
@@ -46,9 +47,7 @@ const validationPipe = new ValidationPipe({
 @UsePipes(validationPipe)
 @WebSocketGateway({
   cors: {
-    origin: (process.env.WEB_ORIGIN ?? 'http://localhost:3000')
-      .split(',')
-      .map((origin) => origin.trim()),
+    origin: allowedOrigins(),
     credentials: true,
   },
 })
