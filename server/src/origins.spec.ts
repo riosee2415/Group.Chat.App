@@ -9,6 +9,7 @@ describe('allowedOrigins', () => {
     ).toEqual([
       'https://group-chat-app.vercel.app',
       'https://preview.vercel.app',
+      'https://group-chat-app-theta.vercel.app',
     ]);
   });
 });
